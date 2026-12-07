@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Unlocked</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #09060f;
+            color: #f2eefa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .sub-title {
+            color: #9a90b0;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #130e1c;
+            border: 1px solid #2c2340;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.18);
+        }
+
+        .status {
+            color: #d8b4fe;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .instruction {
+            color: #9a90b0;
+            font-size: 0.85rem;
+            margin-bottom: 22px;
+            line-height: 1.4;
+        }
+
+        .field-label {
+            text-align: left;
+            font-size: 0.75rem;
+            color: #d8b4fe;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .key-box {
+            border: 2px dashed #7c3aed;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 1.1rem;
+            color: #f2eefa;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            background-color: #0e0a16;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background-color: #a855f7;
+            color: #0a0610;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .copy-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .copy-btn:hover {
+            background-color: #9333ea;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #625878;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Section -->
+        <h1>Access Unlocked</h1>
+        <p class="sub-title">Your personalized panel login is now active on this device. Details are below.</p>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div class="status">ACCESS CONFIRMED!</div>
+            <p class="instruction">Credentials Generated Successfully! Tap below to copy your Username & Password.</p>
+            
+            <!-- Username Section -->
+            <div class="field-label">Username</div>
+            <div class="key-box" id="userBox">LOADING...</div>
+            <button class="copy-btn" id="copyUserBtn" onclick="copyField('userBox', 'copyUserBtn', 'Copy Username')">Copy Username</button>
+
+            <!-- Password Section -->
+            <div class="field-label">Password</div>
+            <div class="key-box" id="passBox">LOADING...</div>
+            <button class="copy-btn" id="copyPassBtn" onclick="copyField('passBox', 'copyPassBtn', 'Copy Password')">Copy Password</button>
+        </div>
+
+        <!-- Channel Name -->
+        <div class="footer">BMT H4X</div>
+    </div>
+
+    <script>
+        // URL se "user" aur "pass" nikalne ka logic
+        const urlParams = new URLSearchParams(window.location.search);
+        let username = urlParams.get('user');
+        let password = urlParams.get('pass');
+
+        // Agar URL me user/pass nahi mila toh default dikhega
+        if (!username) {
+            username = "BMT"; 
+        }
+        if (!password) {
+            password = "123"; 
+        }
+
+        // Screen par dikhana
+        document.getElementById('userBox').innerText = username;
+        document.getElementById('passBox').innerText = password;
+
+        // Copy Function
+        function copyField(boxId, btnId, defaultText) {
+            const textToCopy = document.getElementById(boxId).innerText;
+            const button = document.getElementById(btnId);
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                button.innerText = "Copied!";
+                button.style.backgroundColor = "#2c2340";
+                button.style.color = "#ffffff";
+                
+                setTimeout(() => {
+                    button.innerText = defaultText;
+                    button.style.backgroundColor = "#a855f7";
+                    button.style.color = "#0a0610";
+                }, 2000);
+            }).catch(err => {
+                alert("Failed to copy: " + err);
+            });
+        }
+    </script>
+
+</body>
+</html>
